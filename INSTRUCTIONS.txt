@@ -1,0 +1,21 @@
+MAZE RUNNER — STUDENT STARTER
+
+Work in the folder containing the .java files and data/ directory.
+
+Compile: javac *.java
+Run:     java MazeMain
+Try:     java MazeMain data/maze_corridor.txt
+         java MazeMain data/maze_branches.txt
+         java MazeMain data/maze_no_path.txt
+
+Core methods to complete:
+  1. MazeGraph.buildGraph()       (3 pts)
+  2. MazeSolver.dfs()             (5 pts)
+  3. MazeSolver.bfs()             (5 pts)
+  4. MazeSolver.reconstructPath() (2 pts)
+
+All other Java files are provided and complete. You may modify or add files
+for an extension. Read the Student Directions document for all requirements.
+
+Before implementing any TODOs, the program compiles and loads files, but
+reports no path because the graph/search methods are not implemented yet.
