@@ -67,4 +67,10 @@ public final class Maze {
     }
 
     public char getCell(int row, int col) { return cells[row][col]; }
+    public int getBoundsRow(){
+        return cells.length;
+    }
+    public int getBoundsCol(){
+        return cells[0].length;
+    }
 }
