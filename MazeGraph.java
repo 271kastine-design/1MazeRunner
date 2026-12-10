@@ -19,6 +19,7 @@ public final class MazeGraph {
     }
 
     private void buildGraph() {
+
         // TODO 1 (3 pts): Create one graph vertex for EVERY open cell,
         // including S and E. Add edges to open orthogonal neighbors
         // (RIGHT, DOWN, LEFT, UP). Do not include walls or diagonals.
@@ -27,6 +28,7 @@ public final class MazeGraph {
         // create a Position and ArrayList<Position> of neighbors.
         // DR and DC are provided to help test each direction.
         // Put the result into adjacency using adjacency.put(...).
+        adjacency.put(null, null)
     }
 
     /** PROVIDED. An unmodifiable neighbor list for an open cell. */
