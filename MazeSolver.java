@@ -20,7 +20,6 @@ public final class MazeSolver {
         Set<Position> discovered = new HashSet<>();
         Map<Position, Position> parent = new HashMap<>();
         int explored = 0;
-
         // TODO 2 (5 pts): Push the start; process one position at a time.
         // Track discovered positions to avoid loops; store the parent
         // of each newly discovered neighbor so its path can be rebuilt.
@@ -31,6 +30,27 @@ public final class MazeSolver {
         // Neighbor order is RIGHT, DOWN, LEFT, UP. A stack reverses
         // processing order: iterate the neighbors backwards if you want
         // RIGHT to be explored before DOWN.
+        discovered.add(start);
+        frontier.push(start);
+        parent.put(start, start);
+
+        while (!frontier.isEmpty()) {
+            Position current = frontier.pop();
+            explored++;
+
+            if (current.equals(exit)) {
+                break;
+            }
+
+            List<Position> neighbors = graph.neighbors(current);
+            for (int i = neighbors.size() - 1; i >= 0; i--) {
+                Position neighbor = neighbors.get(i);
+                if (discovered.add(neighbor)) {
+                    parent.put(neighbor, current);
+                    frontier.push(neighbor);
+                }
+            }
+        }
 
         return new SearchResult(Collections.<Position>emptyList(), explored);
     }

@@ -19,7 +19,7 @@ public final class MazeGraph {
         buildGraph();
     }
 
-    private void buildGraph() throws IOException{
+    private void buildGraph(){
 
         // TODO 1 (3 pts): Create one graph vertex for EVERY open cell,
         // including S and E. Add edges to open orthogonal neighbors
@@ -29,12 +29,29 @@ public final class MazeGraph {
         // create a Position and ArrayList<Position> of neighbors.
         // DR and DC are provided to help test each direction.
         // Put the result into adjacency using adjacency.put(...).
-        maze.load("Data/maze_branches.txt");
+        try{
+            maze.load("Data/maze_branches.txt");
+
+        }
+        catch(IOException e){
+            System.out.println("Error loading file");
+        }
         int row = maze.getBoundsRow();
         int col = maze.getBoundsCol();
         for(int i = 0; i < row; i++){
             for(int j = 0; j < col; j++){
-                
+                if(maze.isOpen(i,j)){
+                    Position temp = new Position(i, j);
+                    List<Position> temp1 = new ArrayList<>();
+                    for(int x = 0; x < 4; x++){
+                        int neighborRow = i + DR[x];
+                        int neighborCol = j + DC[x];
+                        if(maze.isOpen(neighborRow, neighborCol)){
+                            temp1.add(new Position(neighborRow, neighborCol));
+                        }
+                    } 
+                    adjacency.put(temp , temp1);
+                }
             }
         }
     }
