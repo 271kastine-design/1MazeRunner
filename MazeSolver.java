@@ -1,7 +1,6 @@
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -52,33 +51,55 @@ public final class MazeSolver {
             }
         }
 
-        return new SearchResult(Collections.<Position>emptyList(), explored);
+        return new SearchResult(reconstructPath(parent, start, exit), explored);
     }
 
     /** Use a QUEUE. BFS must find a SHORTEST path in this unweighted maze. */
     public static SearchResult bfs(MazeGraph graph, Position start, Position exit) {
+        int explored = 0;
         Queue<Position> frontier = new ArrayDeque<>();
         Set<Position> discovered = new HashSet<>();
         Map<Position, Position> parent = new HashMap<>();
-        int explored = 0;
+        discovered.add(start);
+        frontier.add(start);
+        parent.put(start, start);
 
-        // TODO 3 (5 pts): Add the start to the queue and discovered set.
-        // Repeatedly remove the next position; then visit its neighbors.
-        // Mark neighbors as discovered WHEN ADDED TO THE QUEUE, not when
-        // removed, so the first path to each vertex is shortest.
-        // Record each new neighbor's parent and count removed vertices.
-        // Stop at the exit. Return a SearchResult with the path and count.
+        while (!frontier.isEmpty()) {
+            Position current = frontier.remove();
+            explored++;
 
-        return new SearchResult(Collections.<Position>emptyList(), explored);
+            if (current.equals(exit)) {
+                break;
+            }
+
+            List<Position> neighbors = graph.neighbors(current);
+            for (Position neighbor : neighbors) {
+                if (discovered.add(neighbor)) {
+                    parent.put(neighbor, current);
+                    frontier.add(neighbor);
+                }
+            }
+        }
+
+        return new SearchResult(reconstructPath(parent, start, exit), explored);
     }
 
     /** Recover start -> exit using the parent links created by a search. */
     private static List<Position> reconstructPath(
-            Map<Position, Position> parent, Position start, Position exit) {
-        // TODO 4 (2 pts): Walk BACKWARD from exit via parent.get(...)
-        // until you reach start. Reverse that list to get start -> exit.
-        // Return an empty list if no parent chain connects exit to start.
-        // Hint: Collections.reverse(path) can reverse an ArrayList.
+        Map<Position, Position> parent, Position start, Position exit) {
+        List<Position> path = new ArrayList<>();
+        Set<Position> visited = new HashSet<>();
+        Position current = exit;
+
+        while (current != null && visited.add(current)) {
+            path.add(current);
+            if (current.equals(start)) {
+                Collections.reverse(path);
+                return path;
+            }
+            current = parent.get(current);
+        }
+
         return Collections.emptyList();
     }
 }

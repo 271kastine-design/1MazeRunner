@@ -1,4 +1,3 @@
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -19,38 +18,24 @@ public final class MazeGraph {
         buildGraph();
     }
 
-    private void buildGraph(){
+    private void buildGraph() {
+        int rowCount = maze.getBoundsRow();
+        int colCount = maze.getBoundsCol();
 
-        // TODO 1 (3 pts): Create one graph vertex for EVERY open cell,
-        // including S and E. Add edges to open orthogonal neighbors
-        // (RIGHT, DOWN, LEFT, UP). Do not include walls or diagonals.
-        //
-        // Hint: loop through each maze row/column. For each open cell,
-        // create a Position and ArrayList<Position> of neighbors.
-        // DR and DC are provided to help test each direction.
-        // Put the result into adjacency using adjacency.put(...).
-        try{
-            maze.load("Data/maze_branches.txt");
+        for (int row = 0; row < rowCount; row++) {
+            for (int col = 0; col < colCount; col++) {
+                if (maze.isOpen(row, col)) {
+                    Position position = new Position(row, col);
+                    List<Position> neighbors = new ArrayList<>();
 
-        }
-        catch(IOException e){
-            System.out.println("Error loading file");
-        }
-        int row = maze.getBoundsRow();
-        int col = maze.getBoundsCol();
-        for(int i = 0; i < row; i++){
-            for(int j = 0; j < col; j++){
-                if(maze.isOpen(i,j)){
-                    Position temp = new Position(i, j);
-                    List<Position> temp1 = new ArrayList<>();
-                    for(int x = 0; x < 4; x++){
-                        int neighborRow = i + DR[x];
-                        int neighborCol = j + DC[x];
-                        if(maze.isOpen(neighborRow, neighborCol)){
-                            temp1.add(new Position(neighborRow, neighborCol));
+                    for (int direction = 0; direction < 4; direction++) {
+                        int neighborRow = row + DR[direction];
+                        int neighborCol = col + DC[direction];
+                        if (maze.isOpen(neighborRow, neighborCol)) {
+                            neighbors.add(new Position(neighborRow, neighborCol));
                         }
-                    } 
-                    adjacency.put(temp , temp1);
+                    }
+                    adjacency.put(position, neighbors);
                 }
             }
         }
